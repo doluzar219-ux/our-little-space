@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Us Against The World 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink-light: #ffe4ec;
+      --pink-mid: #ffb6c8;
+      --pink-deep: #f472b6;
+      --rose: #e11d73;
+      --rose-dark: #be185d;
+      --purple-soft: #e9d5ff;
+      --purple-mid: #c084fc;
+      --cream: #fff7ed;
+      --glass-bg: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.35);
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4ec 0%, #fdf2f8 25%, #fef3f2 50%, #fce7f3 75%, #f3e8ff 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      25% { background-position: 100% 0%; }
+      50% { background-position: 100% 100%; }
+      75% { background-position: 0% 100%; }
+    }
+
+    /* Floating Background Hearts */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-particle {
+      position: absolute;
+      bottom: -60px;
+      animation: floatUp linear infinite;
+      opacity: 0;
+      filter: blur(0.5px);
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+      10% { opacity: 0.7; }
+      50% { opacity: 0.5; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Main Container */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow:
+        0 8px 32px rgba(244, 114, 182, 0.18),
+        0 2px 12px rgba(255, 182, 200, 0.14),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    /* Header */
+    .chat-header {
+      padding: 14px 20px;
+      text-align: center;
+      flex-shrink: 0;
+      border-radius: 28px 28px 16px 16px;
+      background: linear-gradient(135deg, rgba(252,231,243,0.6), rgba(243,232,255,0.5));
+    }
+
+    .header-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--rose), var(--purple-mid));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: #a855a0;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80, 0 0 16px rgba(74,222,128,0.3);
+      animation: statusPulse 2s ease-in-out infinite;
+    }
+
+    .status-dot.offline {
+      background: #94a3b8;
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { box-shadow: 0 0 8px #4ade80, 0 0 16px rgba(74,222,128,0.3); }
+      50% { box-shadow: 0 0 14px #4ade80, 0 0 28px rgba(74,222,128,0.5); }
+    }
+
+    /* Connection Badge */
+    .connection-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      background: rgba(74,222,128,0.12);
+      color: #16a34a;
+      transition: all 0.3s;
+    }
+
+    .connection-badge.disconnected {
+      background: rgba(239,68,68,0.1);
+      color: #dc2626;
+    }
+
+    .connection-badge .conn-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .connection-badge.disconnected .conn-dot {
+      background: #ef4444;
+    }
+
+    /* Sender Toggle */
+    .sender-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sender-toggle span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #9a6da0;
+      transition: color 0.3s;
+    }
+
+    .sender-toggle span.active-sender {
+      color: var(--rose);
+    }
+
+    .toggle-track {
+      width: 52px;
+      height: 26px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--pink-mid), var(--purple-soft));
+      position: relative;
+      cursor: pointer;
+      transition: background 0.4s;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1), 0 2px 8px rgba(244,114,182,0.2);
+    }
+
+    .toggle-track.love-active {
+      background: linear-gradient(135deg, var(--purple-mid), var(--pink-mid));
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: transform 0.35s cubic-bezier(0.68, -0.3, 0.32, 1.3);
+    }
+
+    .toggle-track.love-active .toggle-thumb {
+      transform: translateX(26px);
+    }
+
+    /* Chat Area */
+    .chat-area {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      scroll-behavior: smooth;
+      margin: 6px 0;
+      border-radius: 18px;
+    }
+
+    .chat-area::-webkit-scrollbar { width: 4px; }
+    .chat-area::-webkit-scrollbar-track { background: transparent; }
+    .chat-area::-webkit-scrollbar-thumb { background: rgba(244,114,182,0.25); border-radius: 10px; }
+
+    /* Message Bubbles */
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 82%;
+      animation: msgPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .msg-row.me { align-self: flex-end; flex-direction: row-reverse; }
+    .msg-row.love { align-self: flex-start; }
+
+    @keyframes msgPop {
+      0% { transform: scale(0.3) translateY(25px); opacity: 0; }
+      60% { transform: scale(1.05) translateY(-3px); }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes msgFadeOut {
+      0% { transform: scale(1); opacity: 1; max-height: 150px; }
+      100% { transform: scale(0.8) translateY(-10px); opacity: 0; max-height: 0; margin: 0; padding: 0; }
+    }
+
+    .msg-row.expiring {
+      animation: msgFadeOut 0.5s ease forwards;
+      pointer-events: none;
+    }
+
+    .msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(244,114,182,0.2);
+    }
+
+    .msg-row.me .msg-avatar {
+      background: linear-gradient(135deg, #c084fc, #a78bfa);
+    }
+
+    .msg-row.love .msg-avatar {
+      background: linear-gradient(135deg, var(--pink-deep), var(--pink-mid));
+    }
+
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      position: relative;
+      word-wrap: break-word;
+      box-shadow: 0 3px 12px rgba(244,114,182,0.1);
+    }
+
+    .msg-row.love .msg-bubble {
+      background: linear-gradient(135deg, rgba(255,228,236,0.88), rgba(255,182,200,0.68));
+      border: 1px solid rgba(255,182,200,0.4);
+      border-bottom-left-radius: 5px;
+      color: #7c2d52;
+    }
+
+    .msg-row.me .msg-bubble {
+      background: linear-gradient(135deg, rgba(233,213,255,0.88), rgba(192,132,252,0.5));
+      border: 1px solid rgba(192,132,252,0.35);
+      border-bottom-right-radius: 5px;
+      color: #5b21a0;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 0.58rem;
+      opacity: 0.7;
+    }
+
+    .msg-row.love .msg-meta { justify-content: flex-start; }
+
+    .msg-time {
+      font-weight: 500;
+    }
+
+    .msg-timer {
+      color: #e11d73;
+      font-weight: 600;
+    }
+
+    /* Read Receipt Ticks */
+    .msg-ticks {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: -2px;
+      margin-left: 3px;
+    }
+
+    .msg-ticks.sent { color: #9ca3af; }
+    .msg-ticks.delivered { color: #9ca3af; }
+    .msg-ticks.seen { color: #3b82f6; }
+
+    /* Action Overlay */
+    .action-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-overlay .big-emoji {
+      font-size: 5rem;
+      animation: bigEmojiPop 1.5s ease forwards;
+      opacity: 0;
+      filter: drop-shadow(0 0 25px rgba(244,114,182,0.5));
+    }
+
+    @keyframes bigEmojiPop {
+      0% { transform: scale(0); opacity: 0; }
+      30% { transform: scale(1.2); opacity: 1; }
+      50% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.1) translateY(-30px); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti-particle {
+      position: fixed;
+      z-index: 99;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+      font-size: 1.3rem;
+    }
+
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translateY(100vh) rotate(720deg) scale(0.3); }
+    }
+
+    /* Floating Hearts on Message */
+    .msg-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: msgHeartFloat 1.6s ease-out forwards;
+      font-size: 0.9rem;
+      z-index: 10;
+    }
+
+    @keyframes msgHeartFloat {
+      0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-70px) scale(1.1) rotate(20deg); opacity: 0; }
+    }
+
+    /* Typing Indicator */
+    .typing-indicator {
+      align-self: flex-start;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,228,236,0.7), rgba(255,182,200,0.5));
+      border: 1px solid rgba(255,182,200,0.3);
+      max-width: 90px;
+      animation: msgPop 0.3s ease;
+    }
+
+    .typing-indicator.visible { display: flex; }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink-deep);
+      animation: typingBounce 1.4s ease-in-out infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-7px); opacity: 1; }
+    }
+
+    /* Emoji Bar */
+    .emoji-bar {
+      display: flex;
+      gap: 3px;
+      padding: 5px 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .emoji-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: rgba(255,255,255,0.35);
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emoji-btn:hover {
+      transform: scale(1.2);
+      background: rgba(255,255,255,0.6);
+      box-shadow: 0 4px 12px rgba(244,114,182,0.2);
+    }
+
+    .emoji-btn:active { transform: scale(0.9); }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 5px;
+      padding: 5px 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      padding: 7px 12px;
+      border: 1.5px solid rgba(244,114,182,0.25);
+      background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(252,231,243,0.35));
+      border-radius: 18px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      transform: scale(1.06) translateY(-2px);
+      background: linear-gradient(135deg, rgba(255,182,200,0.5), rgba(233,213,255,0.4));
+      box-shadow: 0 5px 18px rgba(244,114,182,0.25);
+    }
+
+    .action-btn:active { transform: scale(0.95); }
+
+    /* Input Area */
+    .input-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      flex-shrink: 0;
+      border-radius: 16px 16px 28px 28px;
+      background: linear-gradient(135deg, rgba(252,231,243,0.5), rgba(243,232,255,0.4));
+    }
+
+    .msg-input {
+      flex: 1;
+      padding: 11px 16px;
+      border: 1.5px solid rgba(244,114,182,0.2);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.55);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      color: #5b2150;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .msg-input::placeholder { color: #d4a0b5; font-weight: 500; }
+
+    .msg-input:focus {
+      border-color: var(--pink-deep);
+      background: rgba(255,255,255,0.75);
+      box-shadow: 0 0 0 3px rgba(244,114,182,0.12);
+    }
+
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-deep), var(--rose));
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 14px rgba(225,29,115,0.3);
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(225,29,115,0.4);
+    }
+
+    .send-btn:active { transform: scale(0.9); }
+
+    .send-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+      transform: rotate(-5deg);
+    }
+
+    /* Date Separator */
+    .date-sep {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #b07fa8;
+      font-weight: 600;
+      padding: 6px 0;
+    }
+
+    .date-sep span {
+      background: rgba(255,255,255,0.45);
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    /* System Message */
+    .system-msg {
+      text-align: center;
+      animation: msgPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .system-msg .sys-inner {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,228,236,0.6), rgba(233,213,255,0.4));
+      font-size: 0.78rem;
+      color: #9a4c7e;
+      font-weight: 600;
+      border: 1px solid rgba(244,114,182,0.15);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 20px;
+      gap: 6px;
+      opacity: 0.65;
+    }
+
+    .empty-state.visible { display: flex; }
+    .empty-state .empty-icon { font-size: 2.5rem; }
+    .empty-state .empty-text { font-size: 0.82rem; color: #b07fa8; font-weight: 600; }
+    .empty-state .empty-sub { font-size: 0.68rem; color: #c9a0be; }
+
+    /* Partner Online Indicator */
+    .partner-status {
+      font-size: 0.62rem;
+      color: #16a34a;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .partner-status.offline { color: #9ca3af; }
+
+    /* Responsive */
+    @media (max-width: 560px) {
+      .app-container { padding: 4px; }
+      .glass-card { border-radius: 22px; }
+      .chat-header { padding: 10px 14px; border-radius: 22px 22px 12px 12px; }
+      .header-title { font-size: 1.4rem; }
+      .input-area { border-radius: 12px 12px 22px 22px; }
+      .action-btn { padding: 6px 10px; font-size: 0.65rem; }
+      .emoji-btn { width: 32px; height: 32px; font-size: 1rem; }
+    }
+
+    /* Ripple */
+    .ripple-circle {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      border: 2px solid var(--pink-deep);
+      animation: rippleOut 0.6s ease-out forwards;
+      z-index: 101;
+    }
+
+    @keyframes rippleOut {
+      0% { width: 0; height: 0; opacity: 0.7; }
+      100% { width: 180px; height: 180px; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Action Overlay -->
+  <div class="action-overlay" id="actionOverlay"></div>
+
+  <!-- Main App -->
+  <div class="app-container">
+    <div class="glass-card" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="header-title">Us Against The World 💖</div>
+        <div class="header-status">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">Online & In Love ✨</span>
+        </div>
+        <div class="partner-status" id="partnerStatus">Partner is online 💕</div>
+        <div class="connection-badge" id="connBadge">
+          <span class="conn-dot"></span>
+          <span id="connText">Live Sync</span>
+        </div>
+        <div class="sender-toggle">
+          <span id="labelMe" class="active-sender">Me 💜</span>
+          <div class="toggle-track" id="senderToggle">
+            <div class="toggle-thumb"></div>
+          </div>
+          <span id="labelLove">My Love 💗</span>
+        </div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="chat-area" id="chatArea">
+        <div class="date-sep"><span>Today ✨</span></div>
+        <div class="system-msg">
+          <div class="sys-inner">💕 Your private love space 💕</div>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">💌</div>
+          <div class="empty-text">No messages yet!</div>
+          <div class="empty-sub">Send something sweet 💕</div>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+
+      <!-- Emoji Bar -->
+      <div class="emoji-bar">
+        <button class="emoji-btn" onclick="insertEmoji('🥰')">🥰</button>
+        <button class="emoji-btn" onclick="insertEmoji('💖')">💖</button>
+        <button class="emoji-btn" onclick="insertEmoji('🥺')">🥺</button>
+        <button class="emoji-btn" onclick="insertEmoji('💋')">💋</button>
+        <button class="emoji-btn" onclick="insertEmoji('🌹')">🌹</button>
+        <button class="emoji-btn" onclick="insertEmoji('🐣')">🐣</button>
+        <button class="emoji-btn" onclick="insertEmoji('🎀')">🎀</button>
+        <button class="emoji-btn" onclick="insertEmoji('✨')">✨</button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="action-btn" onclick="sendAction('hug','🫂')">Send Hug 🫂</button>
+        <button class="action-btn" onclick="sendAction('kiss','💋')">Send Kiss 💋</button>
+        <button class="action-btn" onclick="sendAction('love','💖')">Love You 💖</button>
+        <button class="action-btn" onclick="sendAction('miss','🥺')">Miss You 🥺</button>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <input type="text" class="msg-input" id="msgInput" placeholder="Type something sweet..." autocomplete="off">
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════
+    //                    FIREBASE CONFIGURATION
+    // ═══════════════════════════════════════════════════════════
+    const firebaseConfig = {
+      apiKey: "AIzaSyB3mnWhYyREV6d186Q4sVpWGTuJDGdP-ho",
+      authDomain: "ourlovecha.firebaseapp.com",
+      databaseURL: "https://ourlovecha-default-rtdb.firebaseio.com",
+      projectId: "ourlovecha",
+      storageBucket: "ourlovecha.firebasestorage.app",
+      messagingSenderId: "395947770865",
+      appId: "1:395947770865:web:de1525529beb0455207a50"
+    };
+
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const messagesRef = db.ref('messages');
+    const presenceRef = db.ref('presence');
+    const typingRef = db.ref('typing');
+    const connectedRef = db.ref('.info/connected');
+
+    // Constants
+    const AUTO_DELETE_MS = 15 * 60 * 1000; // 15 minutes
+
+    // ═══════════════════════════════════════════════════════════
+    //                         STATE
+    // ═══════════════════════════════════════════════════════════
+    let currentSender = 'me';
+    let renderedMessages = new Set();
+    let isInitialLoad = true;
+    let partnerOnline = false;
+
+    // DOM Elements
+    const chatArea = document.getElementById('chatArea');
+    const msgInput = document.getElementById('msgInput');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const overlay = document.getElementById('actionOverlay');
+    const senderToggle = document.getElementById('senderToggle');
+    const labelMe = document.getElementById('labelMe');
+    const labelLove = document.getElementById('labelLove');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const connBadge = document.getElementById('connBadge');
+    const connText = document.getElementById('connText');
+    const partnerStatus = document.getElementById('partnerStatus');
+    const emptyState = document.getElementById('emptyState');
+
+    // ═══════════════════════════════════════════════════════════
+    //                      AUDIO EFFECTS
+    // ═══════════════════════════════════════════════════════════
+    let audioCtx = null;
+    
+    function playPop() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.12);
+      } catch (e) {}
+    }
+
+    function playReceive() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(990, audioCtx.currentTime + 0.07);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.15);
+      } catch (e) {}
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //                  CONNECTION & PRESENCE
+    // ═══════════════════════════════════════════════════════════
+    connectedRef.on('value', (snap) => {
+      if (snap.val() === true) {
+        connBadge.classList.remove('disconnected');
+        connText.textContent = 'Live Sync 💕';
+        statusDot.classList.remove('offline');
+        statusText.textContent = 'Online & In Love ✨';
+
+        // Set presence
+        const myPresence = presenceRef.child(currentSender);
+        myPresence.set({ online: true, lastSeen: firebase.database.ServerValue.TIMESTAMP });
+        myPresence.onDisconnect().set({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP });
+
+        // Mark messages as seen when online
+        markMessagesAsSeen();
+      } else {
+        connBadge.classList.add('disconnected');
+        connText.textContent = 'Reconnecting...';
+        statusDot.classList.add('offline');
+        statusText.textContent = 'Connecting... 💭';
+      }
+    });
+
+    // Monitor partner's presence
+    presenceRef.on('value', (snap) => {
+      const data = snap.val();
+      if (!data) return;
+
+      const partner = currentSender === 'me' ? 'love' : 'me';
+      if (data[partner] && data[partner].online) {
+        partnerOnline = true;
+        partnerStatus.textContent = 'Partner is online 💕';
+        partnerStatus.classList.remove('offline');
+        
+        // Update our sent messages to delivered
+        updateMessagesToDelivered();
+      } else {
+        partnerOnline = false;
+        const lastSeen = data[partner]?.lastSeen;
+        if (lastSeen) {
+          partnerStatus.textContent = `Last seen ${formatTime(lastSeen)}`;
+        } else {
+          partnerStatus.textContent = 'Partner is offline';
+        }
+        partnerStatus.classList.add('offline');
+      }
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    //                  BACKGROUND PARTICLES
+    // ═══════════════════════════════════════════════════════════
+    const bgParticles = document.getElementById('bgParticles');
+    const bgEmojis = ['💕','💗','💖','✨','🌸','💫','♥','🩷','🤍','💐'];
+
+    function spawnBgParticle() {
+      const el = document.createElement('div');
+      el.className = 'bg-particle';
+      el.textContent = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (0.7 + Math.random() * 1) + 'rem';
+      el.style.animationDuration = (10 + Math.random() * 12) + 's';
+      el.style.animationDelay = (Math.random() * 2) + 's';
+      bgParticles.appendChild(el);
+      setTimeout(() => el.remove(), 24000);
+    }
+
+    setInterval(spawnBgParticle, 1400);
+    for (let i = 0; i < 6; i++) setTimeout(spawnBgParticle, i * 300);
+
+    // ═══════════════════════════════════════════════════════════
+    //                    SENDER TOGGLE
+    // ═══════════════════════════════════════════════════════════
+    senderToggle.addEventListener('click', () => {
+      if (currentSender === 'me') {
+        currentSender = 'love';
+        senderToggle.classList.add('love-active');
+        labelMe.classList.remove('active-sender');
+        labelLove.classList.add('active-sender');
+        msgInput.placeholder = 'Type with love... 💗';
+      } else {
+        currentSender = 'me';
+        senderToggle.classList.remove('love-active');
+        labelLove.classList.remove('active-sender');
+        labelMe.classList.add('active-sender');
+        msgInput.placeholder = 'Type something sweet...';
+      }
+
+      // Update presence for new sender
+      presenceRef.child(currentSender).set({ 
+        online: true, 
+        lastSeen: firebase.database.ServerValue.TIMESTAMP 
+      });
+
+      // Mark messages from partner as seen
+      markMessagesAsSeen();
+      msgInput.focus();
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    //                    TIME FORMATTING
+    // ═══════════════════════════════════════════════════════════
+    function formatTime(timestamp) {
+      const d = new Date(timestamp);
+      let h = d.getHours();
+      const m = String(d.getMinutes()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${m} ${ampm}`;
+    }
+
+    function getTimeRemaining(timestamp) {
+      const remaining = AUTO_DELETE_MS - (Date.now() - timestamp);
+      if (remaining <= 0) return null;
+      const mins = Math.floor(remaining / 60000);
+      const secs = Math.floor((remaining % 60000) / 1000);
+      return mins > 0 ? `${mins}m` : `${secs}s`;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //                    SEND MESSAGE
+    // ═══════════════════════════════════════════════════════════
+    function sendMessage() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+      
+      msgInput.value = '';
+      
+      const msgData = {
+        text: text,
+        sender: currentSender,
+        timestamp: firebase.database.ServerValue.TIMESTAMP,
+        status: 'sent' // sent → delivered → seen
+      };
+
+      messagesRef.push(msgData);
+      playPop();
+      msgInput.focus();
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //                 RENDER MESSAGE BUBBLE
+    // ═══════════════════════════════════════════════════════════
+    function renderMessage(key, data, animate = true) {
+      if (renderedMessages.has(key)) return;
+
+      const ts = data.timestamp;
+      const now = Date.now();
+
+      // Check if expired
+      if (ts && (now - ts) >= AUTO_DELETE_MS) {
+        messagesRef.child(key).remove();
+        return;
+      }
+
+      renderedMessages.add(key);
+      hideEmptyState();
+
+      const row = document.createElement('div');
+      row.className = `msg-row ${data.sender}`;
+      row.dataset.key = key;
+      row.dataset.timestamp = ts || now;
+      row.dataset.sender = data.sender;
+
+      if (!animate) row.style.animation = 'none';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'msg-avatar';
+      avatar.textContent = data.sender === 'me' ? '💜' : '💗';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+
+      const msgText = document.createElement('div');
+      msgText.textContent = data.text;
+
+      const meta = document.createElement('div');
+      meta.className = 'msg-meta';
+
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'msg-time';
+      timeSpan.textContent = ts ? formatTime(ts) : formatTime(now);
+
+      const timerSpan = document.createElement('span');
+      timerSpan.className = 'msg-timer';
+      timerSpan.dataset.expiry = (ts || now) + AUTO_DELETE_MS;
+      const remaining = getTimeRemaining(ts || now);
+      timerSpan.textContent = remaining ? `⏳${remaining}` : '';
+
+      meta.appendChild(timerSpan);
+      meta.appendChild(timeSpan);
+
+      // Add ticks for own messages
+      if (data.sender === currentSender) {
+        const ticks = document.createElement('span');
+        ticks.className = 'msg-ticks';
+        ticks.dataset.msgKey = key;
+        updateTickDisplay(ticks, data.status || 'sent');
+        meta.appendChild(ticks);
+      }
+
+      bubble.appendChild(msgText);
+      bubble.appendChild(meta);
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+
+      chatArea.appendChild(row);
+
+      // Floating hearts for new messages
+      if (animate) spawnMsgHearts(row);
+
+      // Schedule auto-delete
+      scheduleAutoDelete(key, ts || now, row);
+
+      // Scroll
+      setTimeout(() => chatArea.scrollTop = chatArea.scrollHeight, 50);
+    }
+
+    function updateTickDisplay(tickEl, status) {
+      tickEl.className = `msg-ticks ${status}`;
+      if (status === 'sent') {
+        tickEl.textContent = '✓';
+      } else if (status === 'delivered') {
+        tickEl.textContent = '✓✓';
+      } else if (status === 'seen') {
+        tickEl.textContent = '✓✓';
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //               UPDATE MESSAGE STATUS (TICKS)
+    // ═══════════════════════════════════════════════════════════
+    function updateMessagesToDelivered() {
+      messagesRef.once('value', (snap) => {
+        snap.forEach((child) => {
+          const data = child.val();
+          // Update messages FROM me TO love (when love is online)
+          if (data.sender === currentSender && data.status === 'sent') {
+            messagesRef.child(child.key).update({ status: 'delivered' });
+          }
+        });
+      });
+    }
+
+    function markMessagesAsSeen() {
+      const partner = currentSender === 'me' ? 'love' : 'me';
+      messagesRef.once('value', (snap) => {
+        snap.forEach((child) => {
+          const data = child.val();
+          // Mark partner's messages as seen
+          if (data.sender === partner && data.status !== 'seen') {
+            messagesRef.child(child.key).update({ status: 'seen' });
+          }
+        });
+      });
+    }
+
+    // Listen for status changes and update UI
+    messagesRef.on('child_changed', (snapshot) => {
+      const key = snapshot.key;
+      const data = snapshot.val();
+      
+      // Update tick display
+      const tickEl = document.querySelector(`.msg-ticks[data-msg-key="${key}"]`);
+      if (tickEl && data.status) {
+        updateTickDisplay(tickEl, data.status);
+      }
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    //                    AUTO-DELETE
+    // ═══════════════════════════════════════════════════════════
+    function scheduleAutoDelete(key, timestamp, rowEl) {
+      const remaining = AUTO_DELETE_MS - (Date.now() - timestamp);
+      if (remaining <= 0) {
+        messagesRef.child(key).remove();
+        removeFromUI(key, rowEl);
+        return;
+      }
+
+      setTimeout(() => {
+        messagesRef.child(key).remove();
+        removeFromUI(key, rowEl);
+      }, remaining);
+    }
+
+    function removeFromUI(key, rowEl) {
+      if (rowEl && rowEl.parentNode) {
+        rowEl.classList.add('expiring');
+        setTimeout(() => {
+          rowEl.remove();
+          renderedMessages.delete(key);
+          checkEmptyState();
+        }, 500);
+      } else {
+        renderedMessages.delete(key);
+        checkEmptyState();
+      }
+    }
+
+    // Countdown timer update
+    setInterval(() => {
+      document.querySelectorAll('.msg-timer[data-expiry]').forEach(el => {
+        const expiry = parseInt(el.dataset.expiry);
+        const remaining = expiry - Date.now();
+        if (remaining <= 0) {
+          el.textContent = '💨';
+        } else {
+          const mins = Math.floor(remaining / 60000);
+          const secs = Math.floor((remaining % 60000) / 1000);
+          el.textContent = mins > 0 ? `⏳${mins}m` : `⏳${secs}s`;
+          el.style.color = remaining < 60000 ? '#ef4444' : remaining < 180000 ? '#f97316' : '';
+        }
+      });
+    }, 1000);
+
+    // Periodic cleanup
+    setInterval(() => {
+      messagesRef.once('value', (snap) => {
+        const now = Date.now();
+        snap.forEach((child) => {
+          const data = child.val();
+          if (data?.timestamp && (now - data.timestamp) >= AUTO_DELETE_MS) {
+            messagesRef.child(child.key).remove();
+          }
+        });
+      });
+    }, 30000);
+
+    // ═══════════════════════════════════════════════════════════
+    //                   EMPTY STATE
+    // ═══════════════════════════════════════════════════════════
+    function hideEmptyState() {
+      emptyState.classList.remove('visible');
+    }
+
+    function checkEmptyState() {
+      const msgs = chatArea.querySelectorAll('.msg-row');
+      if (msgs.length === 0) {
+        emptyState.classList.add('visible');
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //               FIREBASE REALTIME LISTENERS
+    // ═══════════════════════════════════════════════════════════
+    messagesRef.orderByChild('timestamp').on('child_added', (snapshot) => {
+      const key = snapshot.key;
+      const data = snapshot.val();
+      if (!data) return;
+
+      const isNew = !isInitialLoad;
+      renderMessage(key, data, isNew);
+
+      if (isNew && data.sender !== currentSender) {
+        playReceive();
+        // Mark as seen immediately if we're viewing
+        messagesRef.child(key).update({ status: 'seen' });
+      }
+    });
+
+    messagesRef.on('child_removed', (snapshot) => {
+      const key = snapshot.key;
+      const rowEl = chatArea.querySelector(`.msg-row[data-key="${key}"]`);
+      removeFromUI(key, rowEl);
+    });
+
+    setTimeout(() => {
+      isInitialLoad = false;
+      checkEmptyState();
+    }, 2000);
+
+    // ═══════════════════════════════════════════════════════════
+    //                  FLOATING HEARTS
+    // ═══════════════════════════════════════════════════════════
+    function spawnMsgHearts(row) {
+      const hearts = ['💕','💗','💖','✨','💓'];
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'msg-heart';
+          h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          h.style.left = (25 + Math.random() * 50) + '%';
+          h.style.bottom = '0';
+          h.style.animationDuration = (1 + Math.random() * 0.8) + 's';
+          row.appendChild(h);
+          setTimeout(() => h.remove(), 2000);
+        }, i * 100);
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //                    EMOJI INSERT
+    // ═══════════════════════════════════════════════════════════
+    function insertEmoji(emoji) {
+      msgInput.value += emoji;
+      msgInput.focus();
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //                  ACTION BUTTONS
+    // ═══════════════════════════════════════════════════════════
+    function sendAction(type, emoji) {
+      const msgs = {
+        hug: ['*sends the warmest hug* 🫂💕', '*wraps arms around you* 🤗💖', '*hugging you tight* 🫂✨'],
+        kiss: ['*gives you the softest kiss* 💋💕', '*mwaaah* 💋✨', '*kisses your forehead* 💋💗'],
+        love: ['I love you more than words can say 💖', "You're my everything 💖✨", 'Forever yours 💖🥰'],
+        miss: ['I miss you so much 🥺', 'Wish you were here 🥺💕', 'Missing you always 🥺✨']
+      };
+
+      const msg = msgs[type][Math.floor(Math.random() * msgs[type].length)];
+      
+      messagesRef.push({
+        text: msg,
+        sender: currentSender,
+        timestamp: firebase.database.ServerValue.TIMESTAMP,
+        status: 'sent'
+      });
+
+      playPop();
+      showBigEmoji(emoji);
+      spawnConfetti(emoji, type);
+      createRipple();
+    }
+
+    function showBigEmoji(emoji) {
+      overlay.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = 'big-emoji';
+      el.textContent = emoji;
+      overlay.appendChild(el);
+      setTimeout(() => el.remove(), 1600);
+    }
+
+    function spawnConfetti(emoji, type) {
+      const emojis = {
+        hug: ['🫂','💕','🤗','💖','✨'],
+        kiss: ['💋','💕','😘','💖','✨'],
+        love: ['💖','❤️','💕','💗','🥰','✨'],
+        miss: ['🥺','💕','💖','✨','💗']
+      };
+      const pool = emojis[type] || ['💖','✨','💕'];
+
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => {
+          const p = document.createElement('div');
+          p.className = 'confetti-particle';
+          p.textContent = pool[Math.floor(Math.random() * pool.length)];
+          p.style.left = Math.random() * 100 + 'vw';
+          p.style.top = -20 + Math.random() * 20 + 'px';
+          p.style.fontSize = (0.8 + Math.random() * 1) + 'rem';
+          p.style.animationDuration = (2 + Math.random() * 2.5) + 's';
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 5000);
+        }, i * 35);
+      }
+    }
+
+    function createRipple() {
+      const ripple = document.createElement('div');
+      ripple.className = 'ripple-circle';
+      ripple.style.left = (window.innerWidth / 2 - 90) + 'px';
+      ripple.style.top = (window.innerHeight / 2 - 90) + 'px';
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //                    TYPING INDICATOR
+    // ═══════════════════════════════════════════════════════════
+    let typingTimeout = null;
+
+    msgInput.addEventListener('input', () => {
+      typingRef.child(currentSender).set({
+        isTyping: true,
+        timestamp: firebase.database.ServerValue.TIMESTAMP
+      });
+
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        typingRef.child(currentSender).set({ isTyping: false });
+      }, 1500);
+    });
+
+    typingRef.on('value', (snap) => {
+      const data = snap.val();
+      if (!data) return;
+
+      const partner = currentSender === 'me' ? 'love' : 'me';
+      if (data[partner]?.isTyping) {
+        typingIndicator.classList.add('visible');
+      } else {
+        typingIndicator.classList.remove('visible');
+      }
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    //                    ENTER KEY
+    // ═══════════════════════════════════════════════════════════
+    msgInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Mark messages as seen when window is focused
+    window.addEventListener('focus', () => {
+      markMessagesAsSeen();
+    });
+
+    // Initial seen marking
+    setTimeout(markMessagesAsSeen, 1000);
+  </script>
+</body>
+</html>
